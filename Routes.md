@@ -7,15 +7,6 @@ A route in Gate is a Clojure map that requires the keys `:name` and `:path`, and
  :middleware [gate.middleware/api]}
 ```
 
-------------
-### Contents
-
-- [Required Keys](#required-keys)
-- [Request Methods](#request-methods)
-- [Middleware](#middleware)
-- [Children](#children)
-- [Expanded Routes](#expanded-routes)
-
 -----------------
 ### Required Keys
 
