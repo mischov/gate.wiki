@@ -7,6 +7,7 @@ A route in Gate is a Clojure map that requires the keys `:name` and `:path`, and
  :middleware [gate.middleware/api]}
 ```
 
+-----------------
 ### Required Keys
 
 The only required keys for a gate are `:name` and `:path`.
@@ -26,23 +27,23 @@ Route names are used primarily for reverse-routing (ie. generating a url from a 
 
 A route path is a string representing and abstracted url. It must start with a `/`, and can contain any of the following elements, separated by `/`.
 
-##### Literal
+- ##### Literal
 
-A literal segment of a path is a literal representation of that portion of the path.
+   A literal segment of a path is a literal representation of that portion of the path.
 
-For example, in the the path `/hello/world`, `hello` and `world` are literal segments.
+   For example, in the the path `/hello/world`, `hello` and `world` are literal segments.
 
-##### Variable
+- ##### Variable
 
-A variable segment of a path begins with a `:` and matches anything before the next `/`.
+   A variable segment of a path begins with a `:` and matches anything before the next `/`.
 
-The path `/hello/:name` would match the url `/hello/world` or `/hello/github`, and the value of :name would be associated with that keyword in the `:params` and `:path-params` keys of a request.
+   The path `/hello/:name` would match the url `/hello/world` or `/hello/github`, and the value of :name would be associated with that keyword in the `:params` and `:path-params` keys of a request.
 
-##### Catch-all
+- ##### Catch-all
 
-A catch-all segment of a path begins with a `*` and matches everything from there until the end of the path string.
+   A catch-all segment of a path begins with a `*` and matches everything from there until the end of the path string.
 
-`/hello/*name` would match `/hello/world`, but it would also match `/hello/world/here/is/a/cuppa`. Like variable segments, catch-alls associate the string they match with a keyword of their name (ie *name would be :name) in the `:params` and `:path-params` of a request.
+   `/hello/*name` would match `/hello/world`, but it would also match `/hello/world/here/is/a/cuppa`. Like variable segments, catch-alls associate the string they match with a keyword of their name (ie *name would be :name) in the `:params` and `:path-params` of a request.
 
 ### Request-Methods
 
