@@ -1,4 +1,4 @@
+[[Routes|Routes]]
 [[Handlers|Handlers]]
-[Handlers](#Handlers)
-[Middleware](#Middleware)
-[Resources](#Resources)
+[[Middleware|Middleware]]
+[[Resources|Resources]]
