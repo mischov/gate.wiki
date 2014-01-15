@@ -1,1 +1,4 @@
-Welcome to the gate wiki!
+[Routes](#Routes)
+[Handlers](#Handlers)
+[Middleware](#Middleware)
+[Resources](#Resources)
