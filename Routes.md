@@ -7,6 +7,15 @@ A route in Gate is a Clojure map that requires the keys `:name` and `:path`, and
  :middleware [gate.middleware/api]}
 ```
 
+------------
+### Contents
+
+- [Required Keys](#required-keys)
+- [Request Methods](#request-methods)
+- [Middleware](#middleware)
+- [Children](#children)
+- [Expanded Routes](#expanded-routes)
+
 -----------------
 ### Required Keys
 
@@ -46,7 +55,7 @@ A route path is a string representing and abstracted url. It must start with a `
    `/hello/*name` would match `/hello/world`, but it would also match `/hello/world/here/is/a/cuppa`. Like variable segments, catch-alls associate the string they match with a keyword of their name (ie *name would be :name) in the `:params` and `:path-params` of a request.
 
 -------------------
-### Request-Methods
+### Request Methods
 
 Route maps can also contain one or more keys indicating how they would react if a request is made to a route they match. A keyword representing a particular type of HTTP method is paired with a handler function that will be called if that method is used to make a request matching the route path. In the following example, the route indicates that if a GET request is made to "/hello/github", the route will return the text "Hello, github! It's been a while!".
 
