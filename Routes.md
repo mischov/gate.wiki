@@ -48,7 +48,7 @@ A route path is a string representing and abstracted url. It must start with a `
 -------------------
 ### Request Methods
 
-Route maps can also contain one or more keys indicating how they would react if a request is made to a route they match. A keyword representing a particular type of HTTP method is paired with a handler function that will be called if that method is used to make a request matching the route path. In the following example, the route indicates that if a GET request is made to "/hello/github", the route will return the text "Hello, github! It's been a while!".
+Route maps can contain one or more keys representing HTTP methods. These keys are paired with a handler function that will be called if that method is used to make a request matching the route path. In the following example, the route indicates that if a GET request is made to "/hello/github", the route will return the text "Hello, github! It's been a while!".
 
 ```clojure
 {:name :greeter
