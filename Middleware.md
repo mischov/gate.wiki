@@ -11,7 +11,7 @@ Ring middleware is any function that accepts a handler and returns a function ac
     (let [response (handler request)
           body (get response :body)]
       (assoc response :body (clojure.string/upper-case body)))))
-``` 
+```
 
 ## Applying Middleware to Handlers
 
