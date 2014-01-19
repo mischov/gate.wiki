@@ -1,60 +1,71 @@
-Currently Gate middleware is just standard ring middleware, but Gate does a few things which makes it even nicer to use.
+Gate middleware is just standard Ring middleware, but Gate does a few things which makes it even nicer to use.
+
+## What is Ring Middleware?
+
+Ring middleware is any function that accepts a handler and returns a function accepting a request.
 
 ```clojure
-
-;; A lot of the time you'll find ring middleware used like this:
-
-(defn standard-middleware-wrapper
+(defn upperware
   [handler]
-  (-> handler
-      add-authorization-middleware ; requires session middleware
-      add-session-middleware))
-      
-;; This works, but it could be improved upon.
+  (fn [request]
+    (let [response (handler request)
+          body (get response :body)]
+      (assoc response :body (clojure.string/upper-case body)))))
+``` 
 
-;; Firstly, when you wrap a handler that way, it's in reverse order.
-;; Authorization-middleware requires session-middleware, but
-;; authorization-middleware is listed first. In Gate, dependence is
-;; top to bottom or left to right, so it reads more logically.
+## Applying Middleware to Handlers
 
-(def gate-middleware
-   [add-session-middleware add-authorization-middleware])
+There are a bunch of different ways you can apply middleware to handlers with Gate.
 
-;; Next, because each route map in gate has its own list of
-;; middleware, it's easy to apply middleware to only the routes
-;; you want it applied to.
+First off, you can apply middleware to all the routes in a router by adding that middleware to the `:middleware` key of a router's settings. In the following example the middleware `upperware` will be added to all of the routes in the router. 
 
-;; In this example, accessing "/gate-rocks" is open to anybody,
-;; while accessing "/gate-rocks/edit" invokes the middleware
-;; require-admin.
-(def post-routes
-  {:name :view-post
-   :path "/:post-id"
-   :get  view-post
-   :children [{:name :edit-post
-               :path "/edit"
-               :middleware [require-admin]
-               :get  view-edit-post
-               :post edit-post}]})
+```clojure
+(defrouter your-router
+  [{:name :hello
+    :path "/hello"
+    :get  (fn [_] "Hello!")}
+   {:name :goodbye
+    :path "/goodbye"
+    :get  (fn [_] "Goodbye!")}]
+  {:middleware [upperware]})
+```
 
-;; Child routes also inherit middleware from their parents.
-;; In the example above, if :view-post had the middleware
-;; [log-view], :edit-post would have the middleware
-;; [log-view require-admin]
+Many times, however, you don't want middleware to apply to all of your routes. In that case you can apply middleware to just a single route by adding a `:middleware` key to that route. In the following example `upperware` will only be applied on the route `:hello`.
 
-;; gate.middleware also includes a convinience macro, defcomp,
-;; that combines middleware often used together to a single
-;; middleware.
+```clojure
+(defrouter your-router
+  [{:name :hello
+    :path "/hello"
+    :middleware [upperware]
+    :get  (fn [_] "Hello!")}
+   {:name :goodbye
+    :path "/goodbye"
+    :get  (fn [_] "Goodbye!")}])
+```
 
-;; This defcomp, also part of gate.middleware, is the equivalent
-;; of Compojure's compojure.handler/api.
-(defcomp api
-  wrap-params
-  wrap-nested-params
-  wrap-keyword-params)
+Middleware from a parent route is applied to all child routes. In the following example the route `:greeter` has the `upperware` applied to it because `:greeter` is a child route to `:hello`.
 
-;; Finally, if you want to apply middleware to all routes in
-;; a router, the seq of that middleware can be defined as
-;; :middleware in the settings map of create-router or defrouter. 
-  
+```clojure
+(defrouter your-router
+  [{:name :hello
+    :path "/hello"
+    :middleware [upperware]
+    :get  (fn [_] "Hello!")
+    :children [
+               {:name :greeter
+                :path "/:name"
+                :get (fn [req]
+                        (let [name (get-in req [:params :name])]
+                          (str "Hello, " name "!")))}]}])
+```
+
+You can even apply middleware to only a certain method of a route. In the following example `upperware` is applied to GET request, but not POST requests.
+
+```clojure
+(defrouter your-router
+  [{:name :hello
+    :path "/hello"
+    :get  {:handler (fn [_] "Hello!")
+           :middleware [upperware]}
+    :post (fn [_] "Nothing here!")}])
 ```
