@@ -59,7 +59,7 @@ Middleware from a parent route is applied to all child routes. In the following 
                           (str "Hello, " name "!")))}]}])
 ```
 
-You can even apply middleware to only a certain method of a route. In the following example `upperware` is applied to GET request, but not POST requests.
+You can even apply middleware to only a certain method of a route. In the following example `upperware` is applied to matching GET requests, but not to matching POST requests.
 
 ```clojure
 (defrouter your-router
