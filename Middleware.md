@@ -72,7 +72,7 @@ You can even apply middleware to only a certain method of a route. In the follow
 
 ### Combining Middleware
 
-Gate middlewares can be standard Ring middlewares, but they can also be sequences of Ring middlewares. This fact makes combining middlewares that need to be used together into a single middleware exceedingly simple.
+Gate middlewares can be standard Ring middlewares, but they can also be sequences of Ring middlewares. This fact makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
 
 Compojure has a middleware `compojure.handler/api` that combines together three ring middlewares and is defined like this:
 
