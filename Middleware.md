@@ -45,7 +45,7 @@ Many times, however, you don't want middleware to apply to all of your routes. I
     :get  (fn [_] "Goodbye!")}])
 ```
 
-Middleware from a parent route is applied to all child routes. In the following example the route `:greeter` has the `upperware` applied to it because `:greeter` is a child route to `:hello`.
+Middleware from a parent route is applied to all child routes. In the following example the route `:greeter` has `upperware` applied to it because `:greeter` is a child route to `:hello`.
 
 ```clojure
 (defrouter your-router
