@@ -15,7 +15,7 @@ But manually retrieving params from the request like that means writing the same
   (str "Hello, " name ". I am a handler."))
 ```
 
-Another pattern that emerges when you write handlers a lot is that you end up needing to transform a param (which is always a string) into some other kind of data so that your app can use it.
+Another problem commonly encountered when writing handlers to is that all params are strings, even when a param represents data that isn't a string, and you need to transform those params into the appropriate type of data before your app can use it.
 
 In the following example, the function `get-user` requires a user-id as a number. Usually you would have to call `Integer/parseInt` or some similar function on your user-id param before you could pass it to `get-user`, but `defhandler` can make that conversion for you.
 
