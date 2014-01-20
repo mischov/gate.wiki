@@ -75,7 +75,7 @@ You can even restrict middleware to a certain method of a route. In the followin
 ------------------------
 ### Combining Middleware
 
-`:middleware` vectors accept middleware functions, as shown above, but they can also accept sequences of middleware functions. This fact makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
+`:middleware` vectors accept middleware functions, as shown above, but they can also accept sequences of middleware functions. This makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
 
 Compojure has a middleware `compojure.handler/api` that combines together three ring middlewares and is defined like this:
 
