@@ -1,4 +1,4 @@
-A route in Gate is a Clojure map that requires the keys `:name` and `:path`, and can optionally contain any combination of request-method keys (ie `get`, `post`, etc) as well as the optional keys `:middleware` and `children`.
+A route in Gate is a Clojure map that requires the keys `:name` and `:path`, can optionally contain the keys `:middleware` and `:children`, and can may contain one or more keys representing an HTTP method (ie `:get`, `:post`, etc).
 
 ```clojure
 {:name :hello-world
