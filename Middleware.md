@@ -13,6 +13,7 @@ Ring middleware is any function that accepts a handler and returns a function ac
       (assoc response :body (clojure.string/upper-case body)))))
 ```
 
+-----------------------------------
 ### Applying Middleware to Handlers
 
 There are a bunch of different ways you can apply middleware to handlers with Gate.
@@ -70,6 +71,7 @@ You can even restrict middleware to a certain method of a route. In the followin
     :post (fn [_] "Nothing here!")}])
 ```
 
+------------------------
 ### Combining Middleware
 
 Middleware vectors accept middleware functions, as shown above, but they can also accept sequences of Ring middleware. This fact makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
