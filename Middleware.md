@@ -72,6 +72,8 @@ You can even restrict middleware to a certain method of a route. In the followin
     :post (fn [_] "Nothing here!")}])
 ```
 
+If more than one middleware is added to a middleware vector, they are applied in left-to-right/top-to-bottom order. 
+
 ------------------------
 ### Combining Middleware
 
