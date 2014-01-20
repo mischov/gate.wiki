@@ -1,5 +1,6 @@
 Gate middleware is just standard Ring middleware, but Gate does a few things which makes it even nicer to use.
 
+----------------------------
 ### What is Ring Middleware?
 
 Ring middleware is any function that accepts a handler and returns a function accepting a request.
