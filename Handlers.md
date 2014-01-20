@@ -8,7 +8,7 @@ Gate handlers are functions that accepts a request and returns something.
 ```
 
 ----------------
-### defhandler
+### `defhandler`
 
 Manually retrieving params from the request like in the example above means writing the same boilerplate over and over, and that's no fun. Luckily, there's a macro for that: gate.handler/defhandler. The following example creates exactly the same handler as in the previous example.
 
@@ -17,8 +17,6 @@ Manually retrieving params from the request like in the example above means writ
   [name]
   (str "Hello, " name ". I am a handler."))
 ```
-
-#### Param Coercion
  
 Another problem commonly encountered when writing handlers to is that all params are strings, even when a param represents data that isn't a string, so you often need to transform a param into the appropriate type of data before your app can use it.
 
