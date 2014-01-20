@@ -1,8 +1,3 @@
-
-
-
-### What is a handler?
-
 Gate handlers are functions that accepts a request and returns something.
 
 ```clojure
