@@ -1,6 +1,6 @@
 Gate middleware is just standard Ring middleware, but Gate does a few things which makes it even nicer to use.
 
-## What is Ring Middleware?
+### What is Ring Middleware?
 
 Ring middleware is any function that accepts a handler and returns a function accepting a request.
 
@@ -13,7 +13,7 @@ Ring middleware is any function that accepts a handler and returns a function ac
       (assoc response :body (clojure.string/upper-case body)))))
 ```
 
-## Applying Middleware to Handlers
+### Applying Middleware to Handlers
 
 There are a bunch of different ways you can apply middleware to handlers with Gate.
 
@@ -68,4 +68,38 @@ You can even apply middleware to only a certain method of a route. In the follow
     :get  {:handler (fn [_] "Hello!")
            :middleware [upperware]}
     :post (fn [_] "Nothing here!")}])
+```
+
+### Combining Middleware
+
+Gate middlewares can be standard Ring middlewares, but they can also be sequences of Ring middlewares. This fact makes combining middlewares that need to be used together into a single middleware exceedingly simple.
+
+Compojure has a middleware `compojure.handler/api` that combines together three ring middlewares and is defined like this:
+
+```clojure
+(defn api
+  [routes]
+  (-> routes
+      wrap-keyword-params
+      wrap-nested-params
+      wrap-params))
+``` 
+
+Gate has a similar middleware, defined thusly:
+
+```clojure
+(def api
+  [wrap-params
+   wrap-nested-params
+   wrap-keyword-params])
+```
+
+To use this combined middleware, you would just add it to a vector of middlewares like normal.
+
+```clojure
+(defrouter your-router
+  [{:name :hello
+    :path "/hello"
+    :middleware [api]
+    :get  (fn [_] "Hello!")}])
 ```
