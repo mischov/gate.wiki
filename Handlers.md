@@ -1,4 +1,9 @@
-Gate handlers are any function that accepts a request and returns something.
+
+
+
+### What is a handler?
+
+Gate handlers are functions that accepts a request and returns something.
 
 ```clojure
 (defn a-handler
@@ -7,7 +12,10 @@ Gate handlers are any function that accepts a request and returns something.
     (str "Hello, " name ". I am a handler.")))
 ```
 
-But manually retrieving params from the request like that means writing the same boilerplate over and over, and that's no fun. Luckily, there's a macro for that: gate.handler/defhandler. The following example creates exactly the same handler as the example above.
+----------------
+### `defhandler`
+
+Manually retrieving params from the request like in the example above means writing the same boilerplate over and over, and that's no fun. Luckily, there's a macro for that: gate.handler/defhandler. The following example creates exactly the same handler as in the previous example.
 
 ```clojure
 (defhandler
@@ -15,7 +23,7 @@ But manually retrieving params from the request like that means writing the same
   (str "Hello, " name ". I am a handler."))
 ```
 
-Another problem commonly encountered when writing handlers to is that all params are strings, even when a param represents data that isn't a string, and you need to transform those params into the appropriate type of data before your app can use it.
+Another problem commonly encountered when writing handlers to is that all params are strings, even when a param represents data that isn't a string, so you often need to transform a param into the appropriate type of data before your app can use it.
 
 In the following example, the function `get-user` requires a user-id as a number. Usually you would have to call `Integer/parseInt` or some similar function on your user-id param before you could pass it to `get-user`, but `defhandler` can make that conversion for you.
 
