@@ -17,7 +17,7 @@ Ring middleware is any function that accepts a handler and returns a function ac
 
 There are a bunch of different ways you can apply middleware to handlers with Gate.
 
-First off, you can apply middleware to all the routes in a router by adding that middleware to the `:middleware` key of a router's settings. In the following example the middleware `upperware` will be added to all of the routes in the router. 
+First off, you can apply middleware to all the routes in a router by adding that middleware to the `:middleware` vector of a router's settings. In the following example the middleware `upperware` will be added to all of the routes in the router. 
 
 ```clojure
 (defrouter your-router
@@ -30,7 +30,7 @@ First off, you can apply middleware to all the routes in a router by adding that
   {:middleware [upperware]})
 ```
 
-Many times, however, you don't want middleware to apply to all of your routes. In that case you can apply middleware to just a single route by adding a `:middleware` key to that route. In the following example `upperware` will only be applied on the route `:hello`.
+Many times, however, you don't want middleware to apply to all of your routes. In that case you can apply middleware to just a single route by adding a `:middleware` vector to that route. In the following example `upperware` will only be applied on the route `:hello`.
 
 ```clojure
 (defrouter your-router
@@ -59,7 +59,7 @@ Middleware from a parent route is applied to all child routes. In the following 
                           (str "Hello, " name "!")))}]}])
 ```
 
-You can even apply middleware to only a certain method of a route. In the following example `upperware` is applied to matching GET requests, but not to matching POST requests.
+You can even restrict middleware to a certain method of a route. In the following example `upperware` is applied to GET requests, but not to POST requests.
 
 ```clojure
 (defrouter your-router
@@ -72,7 +72,7 @@ You can even apply middleware to only a certain method of a route. In the follow
 
 ### Combining Middleware
 
-Gate middlewares can be standard Ring middlewares, but they can also be sequences of Ring middlewares. This fact makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
+Middleware vectors accept middleware functions, as shown above, but they can also accept sequences of Ring middleware. This fact makes it exceedingly simple to combine middlewares that need to be used together into a single middleware.
 
 Compojure has a middleware `compojure.handler/api` that combines together three ring middlewares and is defined like this:
 
