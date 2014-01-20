@@ -83,7 +83,7 @@ Compojure has a middleware `compojure.handler/api` that combines together three 
       wrap-keyword-params
       wrap-nested-params
       wrap-params))
-``` 
+```
 
 Gate has a similar middleware, defined thusly:
 
