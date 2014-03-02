@@ -52,10 +52,10 @@ Sometimes you want to wrap your whole application in middleware, but it should a
 1. Wrap your whole application in middleware.
 
     ```clojure
-(defrouter app
-  [... Your Routes ...]
-  {:middleware [...]}
-``` 
+    (defrouter app
+      [... Your Routes ...]
+      {:middleware [...]}
+    ``` 
 
 2. Wrap a single route in middleware.
 
