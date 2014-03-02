@@ -1,7 +1,7 @@
 Clojure already has a number of strong libraries for url routing, so why should you consider using Gate?
 
 1. Data makes better routes than macros.
-1. Code should be clear and maintainable.
+1. Code needs to be clear and maintainable.
 1. Granular application of middleware is awesome.
 
 
