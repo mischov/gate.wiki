@@ -11,7 +11,7 @@ Compojure is a great library that has served the Clojure community wonderfully, 
 
 Using data structures for routes makes it easier to generate, nest, combine and otherwise manipulate them (Clojure is all about manipulating data structures). Macros are far less flexible.
 
-### Code should be clear and maintainable.
+### Code needs to be clear and maintainable.
 
 There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
 
