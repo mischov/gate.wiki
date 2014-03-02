@@ -3,6 +3,8 @@ Clojure already has a number of strong libraries for url routing, so why should 
 1. Data makes better routes than macros.
 1. Code needs to be clear and maintainable.
 1. Granular application of middleware is awesome.
+1. Grouping different methods of the same route together makes sense and reduces duplication.
+1. Reverse-routing can help reduce errors.
 
 
 ### Data makes better routes than macros.
@@ -93,3 +95,23 @@ Sometimes you want to wrap your whole application in middleware, but it should a
                :middleware [admin-only]}}])
     ```
 
+### Grouping different methods of the same route together makes sense and reduces duplication.
+
+```clojure
+; Gate
+
+{:name :post
+ :path "post/:id"
+ :get  render-post
+ :post edit-post
+ :delete delete-post}
+
+; Compojure
+
+(GET "post/:id" req
+  (render-post req))
+(POST "post/:id" req
+  (edit-post req))
+(DELETE "post/:id" req
+  (delete-post req))
+```
