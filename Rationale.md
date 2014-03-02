@@ -9,7 +9,9 @@ Clojure already has a number of strong libraries for url routing, so why should 
 
 Compojure is a great library that has served the Clojure community wonderfully, but Clojure data structures make better routes than Clojure macros.
 
-Using data structures for routes makes it easier to generate, nest, combine and otherwise manipulate them (Clojure is all about manipulating data structures). Macros are far less flexible.
+Clojure is all about manipulating data structures so, when your routes are data, you have a whole language of tools available to generate, nest, combine, and otherwise manipulate those routes.
+
+Macros are far more brittle and difficult to manipulate.
 
 ### Code needs to be clear and maintainable.
 
@@ -44,3 +46,49 @@ Gate chooses to represent routes with maps because the result, though more verbo
 ```
 
 ### Granular application of middleware is awesome.
+
+Sometimes you want to wrap your whole application in middleware, but it should also be easy to only wrap a single route or group of routes as well. Gate lets you:
+
+1. Wrap your whole application in middleware.
+
+```clojure
+(defrouter app
+  [... Your Routes ...]
+  {:middleware [...]}
+``` 
+
+2. Wrap a single route in middleware.
+
+```clojure
+(defrouter app
+   [{:name :hello-world
+     :path "/hello"
+     :get  (fn [_] "Hello, World!")
+     :middleware [make-it-uppercase]}])
+```
+
+3. Wrap a family of routes in middleware- child routes inherit middleware from their parents.
+
+```clojure
+(defrouter app
+  [{:name admin-routes
+    :path "/admin"
+    :middleware [admin-only]
+    :children [{:name :delete-stuff
+                :path "/delete-stuff"
+                :delete delete-stuff}
+               {:name :launch-the-missiles
+                :path "/launch-the-missiles"
+                :post launch-missiles}]}])
+```
+
+4. Wrap a single method of a route in middleware.
+
+```clojure
+(defrouter app
+  [{:name :blog-post
+    :path "/post/:slug"
+    :get  view-post
+    :post {:handler edit-post
+           :middleware [admin-only]}}])
+```
