@@ -60,35 +60,36 @@ Sometimes you want to wrap your whole application in middleware, but it should a
 2. Wrap a single route in middleware.
 
     ```clojure
-(defrouter app
-   [{:name :hello-world
-     :path "/hello"
-     :get  (fn [_] "Hello, World!")
-     :middleware [make-it-uppercase]}])
-```
+    (defrouter app
+       [{:name :hello-world
+         :path "/hello"
+         :get  (fn [_] "Hello, World!")
+         :middleware [make-it-uppercase]}])
+    ```
 
 3. Wrap a family of routes in middleware- child routes inherit middleware from their parents.
 
     ```clojure
-(defrouter app
-  [{:name admin-routes
-    :path "/admin"
-    :middleware [admin-only]
-    :children [{:name :delete-stuff
-                :path "/delete-stuff"
-                :delete delete-stuff}
-               {:name :launch-the-missiles
-                :path "/launch-the-missiles"
-                :post launch-missiles}]}])
-```
+    (defrouter app
+      [{:name admin-routes
+        :path "/admin"
+        :middleware [admin-only]
+        :children [{:name :delete-stuff
+                    :path "/delete-stuff"
+                    :delete delete-stuff}
+                   {:name :launch-the-missiles
+                    :path "/launch-the-missiles"
+                    :post launch-missiles}]}])
+    ```
 
 4. Wrap a single method of a route in middleware.
 
     ```clojure
-(defrouter app
-  [{:name :blog-post
-    :path "/post/:slug"
-    :get  view-post
-    :post {:handler edit-post
-           :middleware [admin-only]}}])
-```
+    (defrouter app
+      [{:name :blog-post
+        :path "/post/:slug"
+        :get  view-post
+        :post {:handler edit-post
+               :middleware [admin-only]}}])
+    ```
+
