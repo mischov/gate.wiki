@@ -50,15 +50,12 @@ Gate chooses to represent routes with maps because the result, though more verbo
 Sometimes you want to wrap your whole application in middleware, but it should also be easy to only wrap a single route or group of routes as well. Gate lets you:
 
 1. Wrap your whole application in middleware.
-
 ```clojure
 (defrouter app
   [... Your Routes ...]
   {:middleware [...]}
 ``` 
-
 2. Wrap a single route in middleware.
-
 ```clojure
 (defrouter app
    [{:name :hello-world
@@ -66,9 +63,7 @@ Sometimes you want to wrap your whole application in middleware, but it should a
      :get  (fn [_] "Hello, World!")
      :middleware [make-it-uppercase]}])
 ```
-
 3. Wrap a family of routes in middleware- child routes inherit middleware from their parents.
-
 ```clojure
 (defrouter app
   [{:name admin-routes
@@ -81,9 +76,7 @@ Sometimes you want to wrap your whole application in middleware, but it should a
                 :path "/launch-the-missiles"
                 :post launch-missiles}]}])
 ```
-
 4. Wrap a single method of a route in middleware.
-
 ```clojure
 (defrouter app
   [{:name :blog-post
