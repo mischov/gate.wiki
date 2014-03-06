@@ -1,54 +1,21 @@
-Clojure already has a number of strong libraries for url routing, so why should you consider using Gate?
+In an attempt to advance the state of Clojure url routing, Gate:
 
-1. Data makes better routes than macros.
-1. Code needs to be clear and maintainable.
-1. Granular application of middleware is awesome.
-1. Grouping different methods of the same route together makes sense.
+1. Represents routes as data structures instead of macros.
+1. Allows simple application of middleware to both individual routes and groups of routes.
+1. Routes via a trie router, providing faster routing for large route sets.
+1. Focuses on promoting clear, maintainable code.
 
+#### Gate represents routes as data structures instead of macros.
 
-### Data makes better routes than macros.
+Clojure data structures just make better routes than Clojure macros.
 
-Compojure is a great library that has served the Clojure community wonderfully, but Clojure data structures make better routes than Clojure macros.
-
-Clojure is all about manipulating data structures so, when your routes are data, you have a whole language of tools available to generate, nest, combine, and otherwise manipulate those routes.
+Clojure is all about manipulating data structures so, when your routes are data, you have a whole language of tools available to generate, nest, combine, inspect, and otherwise manipulate those routes.
 
 Macros are far more brittle and difficult to manipulate.
 
-### Code needs to be clear and maintainable.
+#### Gate allows simple application of middleware to both individual routes and groups of routes.
 
-There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
-
-```clojure
-;; Pedestal
-
-[:hello
- ["/hello" {:get  hello-world
-            :post no-go}
-  [:greeter
-   ["/:name" {:get hello-name}]]]]
-
-;; Polaris
-
-["/hello" :hello {:GET  hello-world
-                  :POST no-go}
-  ["/:name" :greeter hello-name]]
-```
-
-Gate chooses to represent routes with maps because the result, though more verbose, is clearer and easier to maintain.
-
-```clojure
-{:name :hello
- :path "/hello"
- :get  hello-world
- :post no-go
- :children [{:name :greeter
-             :path "/:name"
-             :get  hello-name}]}
-```
-
-### Granular application of middleware is awesome.
-
-Sometimes you want to wrap your whole application in middleware, but it should also be easy to only wrap a single route or group of routes as well. Gate lets you:
+Sometimes you want to wrap your whole application in middleware, but it should be just as easy to only wrap a single route or group of routes. Gate lets you:
 
 1. Wrap your whole application in middleware.
 
@@ -94,25 +61,40 @@ Sometimes you want to wrap your whole application in middleware, but it should a
                :middleware [admin-only]}}])
     ```
 
-### Grouping different methods of the same route together makes sense.
+#### Gate routes via a trie router, providing faster routing for large route sets.
 
-It also reduces some duplication.
+Many url routers work by checking each request against a big list of all an application's routes and returning the first match. This works, but for apps with large route-sets it means potentially checking a whole lot of routes.
+
+Gate tries to avoid much of this work by searching a trie of possible routes instead.
+
+#### Gate focuses on promoting clear, maintainable code.
+
+There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
 
 ```clojure
-; Gate
+;; Pedestal
 
-{:name :post
- :path "post/:id"
- :get  render-post
- :post edit-post
- :delete delete-post}
+[:hello
+ ["/hello" {:get  hello-world
+            :post no-go}
+  [:greeter
+   ["/:name" {:get hello-name}]]]]
 
-; Compojure
+;; Polaris
 
-(GET "post/:id" req
-  (render-post req))
-(POST "post/:id" req
-  (edit-post req))
-(DELETE "post/:id" req
-  (delete-post req))
+["/hello" :hello {:GET  hello-world
+                  :POST no-go}
+  ["/:name" :greeter hello-name]]
+```
+
+Gate chooses to represent routes with maps because the result, though more verbose, is clearer and easier to maintain.
+
+```clojure
+{:name :hello
+ :path "/hello"
+ :get  hello-world
+ :post no-go
+ :children [{:name :greeter
+             :path "/:name"
+             :get  hello-name}]}
 ```
