@@ -35,7 +35,7 @@ Sometimes you want to wrap your whole application in middleware, but it should b
          :middleware [make-it-uppercase]}])
     ```
 
-3. Wrap a family of routes in middleware- child routes inherit middleware from their parents.
+3. Wrap a family of routes in middleware - child routes inherit middleware from their parent.
 
     ```clojure
     (defrouter app
