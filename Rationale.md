@@ -3,7 +3,7 @@ In an attempt to advance the state of Clojure url routing, Gate:
 1. Represents routes as data structures instead of macros.
 1. Allows simple application of middleware to both individual routes and groups of routes.
 1. Routes via a trie router, providing faster routing for large route sets.
-1. Focuses on promoting clear, maintainable code.
+1. Promotes clear, maintainable code.
 
 #### Gate represents routes as data structures instead of macros.
 
@@ -67,7 +67,7 @@ Many url routers work by checking each request against a big list of all an appl
 
 Gate tries to avoid much of this work by searching a trie of possible routes instead.
 
-#### Gate focuses on promoting clear, maintainable code.
+#### Gate promotes clear, maintainable code.
 
 There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
 
