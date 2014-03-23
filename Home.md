@@ -1,4 +1,6 @@
+- [[Rationale|Rationale]]
 - [[Routes|Routes]]
 - [[Handlers|Handlers]]
 - [[Middleware|Middleware]]
 - [[Resources|Resources]]
+- [[Router Settings|Router-Settings]]
