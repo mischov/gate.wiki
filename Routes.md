@@ -39,11 +39,11 @@ A route path is a string representing and abstracted url. It must start with a `
 
    The path `/hello/:name` would match the url `/hello/world` or `/hello/github`, and the value of :name would be associated with that keyword in the `:params` and `:path-params` keys of a request.
 
-- ##### Catch-all
+- ##### Splat
 
-   A catch-all segment of a path begins with a `*` and matches everything from there until the end of the path string.
+   A splat segment of a path begins with a `*` and matches everything from there until the end of the path string.
 
-   `/hello/*name` would match `/hello/world`, but it would also match `/hello/world/here/is/a/cuppa`. Like variable segments, catch-alls associate the string they match with a keyword of their name (ie *name would be :name) in the `:params` and `:path-params` of a request.
+   `/hello/*name` would match `/hello/world`, but it would also match `/hello/world/here/is/a/cuppa`. Like variable segments, splats associate the string they match with a keyword of their name (ie *name would be :name) in the `:params` and `:path-params` of a request.
 
 -------------------
 ### Request Methods
