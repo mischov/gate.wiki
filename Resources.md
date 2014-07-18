@@ -4,8 +4,7 @@ If you'd like Gate to route to static resource, add a `:resources` map to the se
 
 ```clojure
 (defrouter router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :get  (fn [_] "Hello.")}]
   {:resources {:path "/"
                :root "public"}})
