@@ -1,8 +1,7 @@
 A route in Gate is a Clojure map that requires the keys `:name` and `:path`, can optionally contain the keys `:middleware` and `:children`, and can may contain one or more keys representing an HTTP method (ie `:get`, `:post`, etc).
 
 ```clojure
-{:name :hello-world
- :path "/hello"
+{:path "/hello"
  :get  (fn [req] "Hello, World!")
  :middleware [gate.middleware/api]}
 ```
@@ -10,18 +9,11 @@ A route in Gate is a Clojure map that requires the keys `:name` and `:path`, can
 -----------------
 ### Required Keys
 
-The only required keys for a gate are `:name` and `:path`.
+The only required key for a gate route is `:path`.
 
 ```clojure
-{:name :valid-route
- :path "/"}
+{:path "/"} ; This won't do much....
 ```
-
-#### `:name`
-
-A route name is a Clojure keyword that is used to identify a route. 
-
-Route names are used primarily for reverse-routing (ie. generating a url from a route name).
 
 #### `:path`
 
@@ -51,8 +43,7 @@ A route path is a string representing and abstracted url. It must start with a `
 Route maps can contain one or more keys representing HTTP methods. These keys are paired with a handler function that will be called if that method is used to make a request matching the route path. In the following example, the route indicates that if a GET request is made to "/hello/github", the route will return the text "Hello, github! It's been a while!".
 
 ```clojure
-{:name :greeter
- :path "/hello/:name"
+{:path "/hello/:name"
  :get  (fn [req] 
          (let [{:keys [name]} (get req :params)]
            (str "Hello, " name "! It's been a while!")))}
