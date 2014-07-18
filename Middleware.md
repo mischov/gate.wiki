@@ -23,11 +23,9 @@ First off, you can apply middleware to all the routes in a router by adding that
 
 ```clojure
 (defrouter your-router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :get  (fn [_] "Hello!")}
-   {:name :goodbye
-    :path "/goodbye"
+   {:path "/goodbye"
     :get  (fn [_] "Goodbye!")}]
   {:middleware [upperware]})
 ```
@@ -36,12 +34,10 @@ Many times, however, you don't want middleware to apply to all of your routes. I
 
 ```clojure
 (defrouter your-router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :middleware [upperware]
     :get  (fn [_] "Hello!")}
-   {:name :goodbye
-    :path "/goodbye"
+   {:path "/goodbye"
     :get  (fn [_] "Goodbye!")}])
 ```
 
@@ -49,13 +45,11 @@ Middleware from a parent route is applied to all child routes. In the following 
 
 ```clojure
 (defrouter your-router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :middleware [upperware]
     :get  (fn [_] "Hello!")
     :children [
-               {:name :greeter
-                :path "/:name"
+               {:path "/:name"
                 :get (fn [req]
                         (let [name (get-in req [:params :name])]
                           (str "Hello, " name "!")))}]}])
@@ -65,8 +59,7 @@ You can even restrict middleware to a certain method of a route. In the followin
 
 ```clojure
 (defrouter your-router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :get  {:handler (fn [_] "Hello!")
            :middleware [upperware]}
     :post (fn [_] "Nothing here!")}])
@@ -103,8 +96,7 @@ To use this combined middleware, you would just add it to a vector of middleware
 
 ```clojure
 (defrouter your-router
-  [{:name :hello
-    :path "/hello"
+  [{:path "/hello"
     :middleware [api]
     :get  (fn [_] "Hello!")}])
 ```
