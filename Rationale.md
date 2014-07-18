@@ -1,9 +1,8 @@
-In an attempt to advance the state of Clojure url routing, Gate:
+Gate:
 
 1. Represents routes as data structures instead of macros.
 1. Allows simple application of middleware to both individual routes and groups of routes.
 1. Routes via a trie router, providing faster routing for large route sets.
-1. Promotes clear, maintainable code.
 
 #### Gate represents routes as data structures instead of macros.
 
@@ -29,8 +28,7 @@ Sometimes you want to wrap your whole application in middleware, but it should b
 
     ```clojure
     (defrouter app
-       [{:name :hello-world
-         :path "/hello"
+       [{:path "/hello"
          :get  (fn [_] "Hello, World!")
          :middleware [make-it-uppercase]}])
     ```
@@ -39,14 +37,12 @@ Sometimes you want to wrap your whole application in middleware, but it should b
 
     ```clojure
     (defrouter app
-      [{:name admin-routes
-        :path "/admin"
+      [{:path "/admin"
         :middleware [admin-only]
-        :children [{:name :delete-stuff
-                    :path "/delete-stuff"
+        :children [
+                   {:path "/delete-stuff"
                     :delete delete-stuff}
-                   {:name :launch-the-missiles
-                    :path "/launch-the-missiles"
+                   {:path "/launch-the-missiles"
                     :post launch-missiles}]}])
     ```
 
@@ -54,8 +50,7 @@ Sometimes you want to wrap your whole application in middleware, but it should b
 
     ```clojure
     (defrouter app
-      [{:name :blog-post
-        :path "/post/:slug"
+      [{:path "/post/:slug"
         :get  view-post
         :post {:handler edit-post
                :middleware [admin-only]}}])
@@ -67,7 +62,7 @@ Many url routers work by checking each request against a big list of all an appl
 
 Gate tries to avoid much of this work by searching a trie of possible routes instead.
 
-#### Gate promotes clear, maintainable code.
+#### Why map and not vectors?
 
 There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
 
@@ -90,11 +85,9 @@ There are other libraries out there that represent routes as data structures (Pe
 Gate chooses to represent routes with maps because the result, though more verbose, is clearer and easier to maintain.
 
 ```clojure
-{:name :hello
- :path "/hello"
+{:path "/hello"
  :get  hello-world
  :post no-go
- :children [{:name :greeter
-             :path "/:name"
+ :children [{:path "/:name"
              :get  hello-name}]}
 ```
