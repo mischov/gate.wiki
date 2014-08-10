@@ -1,18 +1,19 @@
 Gate:
 
-1. Represents routes as data structures instead of macros.
-1. Allows simple application of middleware to both individual routes and groups of routes.
-1. Routes via a trie router, providing faster routing for large route sets.
+1. Represents routes as data instead of as macros.
+1. Decomplects handler creation from route creation.
+1. Allows simple application of middleware to both groups of routes and individual routes.
+1. Stays fast, even when routing over large sets of routes.
 
-#### Gate represents routes as data structures instead of macros.
+#### Gate represents routes as data instead of as macros.
 
-Clojure data structures just make better routes than Clojure macros.
+Clojure is all about manipulating data, so when your routes are data you have a whole language of tools available to generate, nest, combine, inspect, and otherwise manipulate them.
 
-Clojure is all about manipulating data structures so, when your routes are data, you have a whole language of tools available to generate, nest, combine, inspect, and otherwise manipulate those routes.
+#### Gate decomplects handler creation from route creation.
 
-Macros are far more brittle and difficult to manipulate.
+Request handlers aren't routes, so why link the creation of the two?
 
-#### Gate allows simple application of middleware to both individual routes and groups of routes.
+#### Gate allows simple application of middleware to both groups of routes and individual routes.
 
 Sometimes you want to wrap your whole application in middleware, but it should be just as easy to only wrap a single route or group of routes. Gate lets you:
 
@@ -56,38 +57,8 @@ Sometimes you want to wrap your whole application in middleware, but it should b
                :middleware [admin-only]}}])
     ```
 
-#### Gate routes via a trie router, providing faster routing for large route sets.
+#### Gate stays fast, even when routing over large sets of routes.
 
-Many url routers work by checking each request against a big list of all an application's routes and returning the first match. This works, but for apps with large route-sets it means potentially checking a whole lot of routes.
+Many url routers work by checking each request against a big list of all an application's routes and returning the first match. If the set of routes to check is large, many routes may be unnecessarily checked before finding a match and performance can slow.
 
-Gate tries to avoid much of this work by searching a trie of possible routes instead.
-
-#### Why map and not vectors?
-
-There are other libraries out there that represent routes as data structures (Pedestal and Polaris, for example), but those libraries tend to favor the use of vectors to represent routes.
-
-```clojure
-;; Pedestal
-
-[:hello
- ["/hello" {:get  hello-world
-            :post no-go}
-  [:greeter
-   ["/:name" {:get hello-name}]]]]
-
-;; Polaris
-
-["/hello" :hello {:GET  hello-world
-                  :POST no-go}
-  ["/:name" :greeter hello-name]]
-```
-
-Gate chooses to represent routes with maps because the result, though more verbose, is clearer and easier to maintain.
-
-```clojure
-{:path "/hello"
- :get  hello-world
- :post no-go
- :children [{:path "/:name"
-             :get  hello-name}]}
-```
+Gate searches a trie of possible routes instead and so avoids much of the unnecessary work.
