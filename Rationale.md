@@ -2,7 +2,7 @@
 
 1. Represents routes as data instead of as macros.
 1. Decomplects handler creation from route creation.
-1. Allows simple application of middleware to both groups of routes and individual routes.
+1. Allows easy application of middleware to both individual routes and groups of routes.
 1. Stays fast, even when routing over large sets of routes.
 
 #### Gate represents routes as data instead of as macros.
@@ -13,7 +13,7 @@ Clojure is all about manipulating data, so when your routes are data you have a 
 
 Request handlers aren't routes, so why link the creation of the two?
 
-#### Gate allows simple application of middleware to both groups of routes and individual routes.
+#### Gate allows easy application of middleware to both individual routes and groups of routes.
 
 Sometimes you want to wrap your whole application in middleware, but it should be just as easy to only wrap a single route or group of routes. Gate lets you:
 
