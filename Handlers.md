@@ -36,16 +36,16 @@ Parameters can currently be coerced from strings into `Keyword`, `Boolean`, `Num
 
 `Keyword`, `Boolean`, `Number`, and `Edn` all have behaviors that warrant an explanation.
 
-**`Keyword`**:
+##### Keyword
 
 Strings are made lower-case before being converted into keywords. 
 
-**`Boolean`**:
+##### Boolean
 
 Behaves like Boolean/parseBoolean, which accepts any capitalization of "true" and true and returns false
 for any other string.
 
-**`Number`**:
+##### Number
 
 If the number you are trying to parse contains a decimal point, attempts to parse it as a Double.
 If the number you are trying to parse contains no decimal point, attempts to parse it as a Long.
@@ -53,6 +53,6 @@ If the number can't be parsed as a long, attempts to read it via edn/read-string
 
 Will return either Double, Long, BigInt, or Ratio.
 
-**`Edn`**:
+##### Edn
 
 Uses edn/read-string to parse parameter.
