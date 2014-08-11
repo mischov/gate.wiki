@@ -36,6 +36,7 @@ Parameters can currently be coerced from strings into `Keyword`, `Boolean`, `Num
 
 `Keyword`, `Boolean`, `Number`, and `Edn` all have behaviors that warrant an explanation.
 
+----------------
 ##### Keyword
 
 Strings are made lower-case before being converted into keywords. 
