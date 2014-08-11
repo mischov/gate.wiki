@@ -1,8 +1,9 @@
-Gate handlers are functions that accepts a request and returns something.
+Gate handlers are functions that accept a request and return something.
 
 ```clojure
 (defn a-handler
   [request]
+
   (let [name (get-in request [:params :name])]
     (str "Hello, " name ". I am a handler.")))
 ```
@@ -15,6 +16,7 @@ Manually retrieving params from the request like in the example above means writ
 ```clojure
 (defhandler
   [name]
+
   (str "Hello, " name ". I am a handler."))
 ```
  
@@ -24,31 +26,33 @@ In the following example, the function `get-user` requires a user-id as a number
 
 ```clojure
 (defhandler get-user-profile
-  [[user-id :int]]
+  [user-id :- Number]
+
   (let [user (get-user user-id)]
     (render-profile user))
 ```
 
-There are four methods of conversion currently.
+Parameters can currently be coerced from strings into `Keyword`, `Boolean`, `Number`, `Long`, `Integer`, `Double`, or `Edn`. If a parameter can not be coerced, it remains in its original form.
 
+`Keyword`, `Boolean`, `Number`, and `Edn` all have behaviors that warrant an explanation.
 
-```
-  :num
-    Attempts to read a parameter as a number of any kind.
+**`Keyword`**:
 
-    Warning: If your number starts with zero but doesn't
-    contain a decimal point, :num will think it is an
-    octal. If it wasn't supposed to be an octal, bad
-    things will start happening.
+Strings are made lower-case before being converted into keywords. 
 
-  :int
-    Attempts to read a parameter into a long, which is the
-    standard Clojure representation of an integer.
+**`Boolean`**:
 
-  :decimal
-    Attempts to read a parameter into a double, which is
-    the standard Clojure representation of a decimal.
+Behaves like Boolean/parseBoolean, which accepts any capitalization of "true" and true and returns false
+for any other string.
 
-  :keyword
-    Attempts to read a parameter into a lowercase keyword.
-```
+**`Number`**:
+
+If the number you are trying to parse contains a decimal point, attempts to parse it as a Double.
+If the number you are trying to parse contains no decimal point, attempts to parse it as a Long.
+If the number can't be parsed as a long, attempts to read it via edn/read-string.
+
+Will return either Double, Long, BigInt, or Ratio.
+
+**`Edn`**:
+
+Uses edn/read-string to parse parameter.
