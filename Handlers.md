@@ -14,7 +14,7 @@ Gate handlers are functions that accept a request and return something.
 Manually retrieving params from the request like in the example above means writing the same boilerplate over and over, and that's no fun. Luckily, there's a macro for that: gate/defhandler. The following example creates exactly the same handler as in the previous example.
 
 ```clojure
-(defhandler
+(defhandler a-handler
   [name]
 
   (str "Hello, " name ". I am a handler."))
