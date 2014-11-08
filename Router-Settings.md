@@ -1,6 +1,6 @@
 All router settings are optional.
 
-#### `:404-handler`
+#### `:not-found`
 
 `:404-handler` is the Gate handler that is called when no route matches the request.
 
