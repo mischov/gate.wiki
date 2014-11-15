@@ -83,7 +83,7 @@ Compojure has a middleware `compojure.handler/api` that combines together three 
       wrap-params))
 ```
 
-Gate has a similar middleware, defined thusly:
+Gate could define a similar middleware thusly:
 
 ```clojure
 (def api
