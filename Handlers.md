@@ -44,7 +44,7 @@ Strings are made lower-case before being converted into keywords.
 ----------------
 ##### Boolean
 
-Behaves like Boolean/parseBoolean, which accepts any capitalization of "true" and true and returns false
+Behaves like Boolean/parseBoolean, which accepts any capitalization of "true" as true and returns false
 for any other string.
 
 ----------------
