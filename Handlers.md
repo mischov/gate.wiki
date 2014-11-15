@@ -32,7 +32,7 @@ In the following example, the function `get-user` requires a user-id as a number
     (render-profile user))
 ```
 
-Parameters can currently be coerced from strings into `Keyword`, `Boolean`, `Number`, `Long`, `Integer`, `Double`, `UUID`, or `Edn`. If a parameter can not be coerced, it remains in its original form.
+Parameters can currently be coerced from strings into `Keyword`, `Boolean`, `Number`, `Long`, `Integer`, `Double`, `java.util.UUID`, or `Edn`. If a parameter can not be coerced, it remains in its original form.
 
 `Keyword`, `Boolean`, `Number`, and `Edn` all have behaviors that warrant an explanation.
 
