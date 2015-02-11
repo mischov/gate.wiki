@@ -18,7 +18,7 @@ For more information about Gate and resources check [wiki/Resources](https://git
 
 For performance reasons, Gate waits until after a handler matching the request is found to apply middleware to that handler.
 
-Sometimes, however, you need to modify requests before trying to find a matching route. This is what preware is good for. Preware is a function that takes a Ring request and returns a (maybe modified) Ring request. `:preware` is a sequence of preware.
+Sometimes, however, you need to modify requests before trying to find a matching route. This is what preware is good for. A preware is some function that takes a Ring request and returns a (maybe modified) Ring request. `:preware` is a sequence of preware.
 
 #### `:base-dna`
 
