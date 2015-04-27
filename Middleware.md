@@ -92,6 +92,8 @@ Gate could define a similar middleware thusly:
    wrap-keyword-params])
 ```
 
+Notice that unlike threaded middleware which are defined in reverse order of application, the vector of middleware are in order of application.
+
 To use this combined middleware, you would just add it to a vector of middlewares like normal.
 
 ```clojure
