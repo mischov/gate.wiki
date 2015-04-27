@@ -30,7 +30,7 @@ First off, you can apply middleware to all the routes in a router by adding that
   {:middleware [upperware]})
 ```
 
-Many times, however, you don't want middleware to apply to all of your routes. In that case you can apply middleware to just a single route by adding a `:middleware` vector to that route. In the following example `upperware` will only be applied on the route `:hello`.
+Many times, however, you don't want middleware to apply to all of your routes. In that case you can apply middleware to just a single route by adding a `:middleware` vector to that route. In the following example `upperware` will only be applied on the route `/hello`.
 
 ```clojure
 (defrouter your-router
@@ -41,7 +41,7 @@ Many times, however, you don't want middleware to apply to all of your routes. I
     :get  (fn [_] "Goodbye!")}])
 ```
 
-Middleware from a parent route is applied to all child routes. In the following example the route `:greeter` has `upperware` applied to it because `:greeter` is a child route to `:hello`.
+Middleware from a parent route is applied to all child routes. In the following example the route `/hello/:name` has `upperware` applied to it because the `/hello/:name` is a child route to `/hello`.
 
 ```clojure
 (defrouter your-router
